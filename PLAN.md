@@ -37,7 +37,7 @@ Education · Certifications (hidden until the first one is added) · Contact · 
 - [x] Step 1 — starry background, styling, pick the purple
 - [x] Step 2 — all sections with real content (wording approved 2026-12-07)
 - [x] Step 3 — popups (approved 2026-12-07)
-- [ ] Step 4 — skill constellation + cursor sparkle
+- [x] Step 4 — skill constellation + cursor sparkle (approved 2026-12-08)
 - [ ] Step 5 — phone layout, speed, link previews (LinkedIn / iMessage)
 - [ ] Step 6 — deploy to Vercel
 

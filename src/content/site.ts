@@ -248,7 +248,8 @@ export const certifications: Certification[] = [];
 export type SkillGroup = {
   id: string;
   name: string;
-  skills: { name: string; usedIn: string[] }[];
+  // note = optional extra line shown in the skill's popup
+  skills: { name: string; usedIn: string[]; note?: string }[];
 };
 
 // usedIn = ids from experience / projects above
@@ -258,9 +259,9 @@ export const skillGroups: SkillGroup[] = [
     name: "Engineering",
     skills: [
       { name: "Onshape", usedIn: ["3d-printerz"] },
-      { name: "Autodesk Inventor", usedIn: ["foothill"] },
-      { name: "Tinkercad", usedIn: ["3d-printerz"] },
-      { name: "SolidWorks (learning)", usedIn: [] },
+      { name: "Autodesk Inventor", usedIn: ["foothill"], note: "My go-to CAD tool for school engineering projects." },
+      { name: "Tinkercad", usedIn: ["3d-printerz"], note: "What I used to teach new club members the basics." },
+      { name: "SolidWorks (learning)", usedIn: [], note: "Currently teaching myself SolidWorks to add to my CAD toolkit." },
       { name: "3D Printing", usedIn: ["3d-printerz"] },
       { name: "VEX V5 & IQ", usedIn: ["foothill-robotics", "dublin-robotics", "vex-iq-3203f"] },
       { name: "FIRST Tech Challenge", usedIn: ["ftc-chargers"] },
@@ -294,8 +295,8 @@ export const skillGroups: SkillGroup[] = [
     id: "languages",
     name: "Languages",
     skills: [
-      { name: "English (fluent)", usedIn: [] },
-      { name: "Tamil (fluent)", usedIn: [] },
+      { name: "English (fluent)", usedIn: [], note: "Fluent speaker, reader, and writer." },
+      { name: "Tamil (fluent)", usedIn: [], note: "Fluent speaker." },
     ],
   },
 ];

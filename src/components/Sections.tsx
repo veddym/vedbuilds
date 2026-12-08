@@ -2,17 +2,9 @@ import Image from "next/image";
 import type { ComponentType, ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import DetailCard from "@/components/DetailCard";
+import SkillConstellation, { type GroupView, type SkillUse } from "@/components/SkillConstellation";
 import { Chip, Section } from "@/components/ui";
-import {
-  BadgeIcon,
-  CapIcon,
-  CodeIcon,
-  ExternalIcon,
-  GearIcon,
-  GlobeIcon,
-  PeopleIcon,
-  TrophyIcon,
-} from "@/components/Icons";
+import { BadgeIcon, CapIcon, ExternalIcon, TrophyIcon } from "@/components/Icons";
 import {
   awards,
   certifications,
@@ -81,34 +73,40 @@ export function About() {
   );
 }
 
-/* ── Skills (becomes the star constellation in Step 4) ── */
-const GROUP_ICONS: Record<string, ComponentType<{ className?: string }>> = {
-  engineering: GearIcon,
-  software: CodeIcon,
-  leadership: PeopleIcon,
-  languages: GlobeIcon,
-};
+/* ── Skills: the star constellation ────────────────────── */
+
+/** Turns an id from a skill's usedIn list into a title + subtitle for its popup. */
+function describeUse(id: string): SkillUse | null {
+  const e = experience.find((x) => x.id === id);
+  if (e) return { title: `${e.role}`, sub: [e.org, e.program, e.dates].filter(Boolean).join(" · ") };
+  const p = projects.find((x) => x.id === id);
+  if (p) return { title: p.name, sub: p.oneLiner };
+  const ed = education.find((x) => x.id === id);
+  if (ed) return { title: ed.school, sub: `${ed.what} · ${ed.dates}` };
+  return null;
+}
 
 export function Skills() {
+  const groups: GroupView[] = skillGroups.map((g) => ({
+    id: g.id,
+    name: g.name,
+    skills: g.skills.map((s) => ({
+      name: s.name,
+      note: s.note,
+      uses: s.usedIn.map(describeUse).filter((u): u is SkillUse => u !== null),
+    })),
+  }));
+
   return (
-    <Section id="skills" eyebrow="Skills" title="What I work with">
-      <div className="grid gap-4 sm:grid-cols-2">
-        {skillGroups.map((g, i) => (
-          <Reveal key={g.id} delay={i * 80}>
-            <article className="glass glow-card h-full rounded-3xl p-6">
-              <div className="flex items-center gap-3">
-                <IconTile Icon={GROUP_ICONS[g.id] ?? GearIcon} />
-                <h3 className="font-display text-xl">{g.name}</h3>
-              </div>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {g.skills.map((s) => (
-                  <Chip key={s.name}>{s.name}</Chip>
-                ))}
-              </div>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+    <Section
+      id="skills"
+      eyebrow="Skills"
+      title="What I work with"
+      intro="Every star is a skill. Pick one to see where I've used it."
+    >
+      <Reveal>
+        <SkillConstellation groups={groups} />
+      </Reveal>
     </Section>
   );
 }

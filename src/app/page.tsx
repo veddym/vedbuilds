@@ -1,4 +1,5 @@
 import Starfield from "@/components/Starfield";
+import CursorSparkle from "@/components/CursorSparkle";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import {
@@ -29,6 +30,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <CursorSparkle />
     </>
   );
 }
