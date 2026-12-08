@@ -38,7 +38,7 @@ Education · Certifications (hidden until the first one is added) · Contact · 
 - [x] Step 2 — all sections with real content (wording approved 2026-12-07)
 - [x] Step 3 — popups (approved 2026-12-07)
 - [x] Step 4 — skill constellation + cursor sparkle (approved 2026-12-08)
-- [ ] Step 5 — phone layout, speed, link previews (LinkedIn / iMessage)
+- [x] Step 5 — phone layout, speed, link previews (approved 2026-12-08)
 - [ ] Step 6 — deploy to Vercel
 
 ## Still to come from Ved
@@ -50,3 +50,6 @@ Education · Certifications (hidden until the first one is added) · Contact · 
 ## Notes for whoever works on this next
 - Ved's laptop has Windows "reduce motion" on, so animations look still there. Add `?motion=on` to the URL to force them on.
 - Pushing needs Ved's Terminal panel (GitHub sign-in popup). Ask before pushing; pushing to main deploys live.
+- Link preview picture: `src/app/opengraph-image.tsx` (made from the words in site.ts, so it updates itself).
+  Tab icon: `src/app/icon.svg`; iPhone home-screen icon: `src/app/apple-icon.tsx`.
+  After deploying, paste the link into LinkedIn's Post Inspector (linkedin.com/post-inspector) to refresh LinkedIn's copy.

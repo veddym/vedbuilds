@@ -122,7 +122,7 @@ export default function SkillConstellation({ groups }: { groups: GroupView[] }) 
                   type="button"
                   onClick={() => open(g.name, s)}
                   aria-haspopup="dialog"
-                  className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-strong/10 px-3 py-1.5 text-xs text-text/90 shadow-[0_0_12px_rgba(167,139,250,0.18)] transition active:scale-95"
+                  className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-strong/10 px-3.5 py-2.5 text-sm text-text/90 shadow-[0_0_12px_rgba(167,139,250,0.18)] transition active:scale-95"
                 >
                   <span className="star-dot h-1.5 w-1.5 rounded-full bg-white" />
                   {s.name}
