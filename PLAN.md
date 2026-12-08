@@ -39,7 +39,7 @@ Education · Certifications (hidden until the first one is added) · Contact · 
 - [x] Step 3 — popups (approved 2026-12-07)
 - [x] Step 4 — skill constellation + cursor sparkle (approved 2026-12-08)
 - [x] Step 5 — phone layout, speed, link previews (approved 2026-12-08)
-- [ ] Step 6 — deploy to Vercel
+- [~] Step 6 — deploy to Vercel (repo public + imported 2026-12-08; live URL returned NOT_FOUND; vercel.json fix committed locally, waiting for Ved's review before pushing)
 
 ## Still to come from Ved
 - Original sunset photo (current one is 64×64, used as a small round avatar)
@@ -53,3 +53,7 @@ Education · Certifications (hidden until the first one is added) · Contact · 
 - Link preview picture: `src/app/opengraph-image.tsx` (made from the words in site.ts, so it updates itself).
   Tab icon: `src/app/icon.svg`; iPhone home-screen icon: `src/app/apple-icon.tsx`.
   After deploying, paste the link into LinkedIn's Post Inspector (linkedin.com/post-inspector) to refresh LinkedIn's copy.
+- `vercel.json` pins the Vercel settings (framework Next.js, `next build`, output `.next`) so a wrong
+  dashboard setting can't break deploys. Added after vedbuilds.vercel.app showed NOT_FOUND on 2026-12-08
+  even though a fresh clone of the repo builds fine.
+- The repo is public (since 2026-12-08). Anything committed is visible to everyone — keep the privacy rules above.
