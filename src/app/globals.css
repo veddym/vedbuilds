@@ -89,7 +89,8 @@ body {
     background-color 0.25s ease;
 }
 .glow-card:hover,
-.glow-card:focus-visible {
+.glow-card:focus-visible,
+.glow-card:has(> button:focus-visible) {
   transform: translateY(-3px);
   border-color: var(--line-strong);
   background-color: var(--card-hover);
@@ -180,10 +181,99 @@ body {
   padding-bottom: 0.14em;
 }
 
+/* ── Popup window (DetailCard) ─────────────────────────── */
+dialog.modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  width: min(40rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: 85vh;
+  overflow: visible;
+}
+dialog.modal::backdrop {
+  background: rgba(4, 2, 10, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.modal-panel {
+  position: relative;
+  max-height: 85vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 181, 253, 0.3) transparent;
+  padding: 2rem;
+  border-radius: 2rem;
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(500px 240px at 50% 0%, rgba(var(--glow-rgb), 0.1), transparent 70%),
+    #0e0820;
+  box-shadow:
+    0 0 60px rgba(var(--glow-rgb), 0.22),
+    0 30px 80px rgba(0, 0, 0, 0.5);
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+dialog.modal[open] {
+  animation: modal-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+dialog.modal[open]::backdrop {
+  animation: fade-in 0.28s ease;
+}
+/* Phones: slide up from the bottom as a sheet */
+@media (max-width: 639px) {
+  dialog.modal {
+    margin: auto 0 0;
+    width: 100vw;
+    max-height: 88vh;
+  }
+  .modal-panel {
+    max-height: 88vh;
+    padding: 1rem 1.25rem calc(1.75rem + env(safe-area-inset-bottom));
+    border-radius: 1.75rem 1.75rem 0 0;
+    border-bottom: 0;
+  }
+  dialog.modal[open] {
+    animation: sheet-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+/* Stop the page behind from scrolling while a popup is open */
+html:has(dialog.modal[open]) {
+  overflow: hidden;
+}
+
 /* Reduce motion: everything stands still — unless ?motion=on forces it */
 @media (prefers-reduced-motion: reduce) {
   html:not([data-motion="on"]) {
     scroll-behavior: auto;
+  }
+  html:not([data-motion="on"]) dialog.modal[open],
+  html:not([data-motion="on"]) dialog.modal[open]::backdrop {
+    animation: none;
   }
   html:not([data-motion="on"]) .rise {
     animation: none;

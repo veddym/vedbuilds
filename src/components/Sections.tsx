@@ -1,6 +1,7 @@
 import Image from "next/image";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import Reveal from "@/components/Reveal";
+import DetailCard from "@/components/DetailCard";
 import { Chip, Section } from "@/components/ui";
 import {
   BadgeIcon,
@@ -29,6 +30,30 @@ function IconTile({ Icon }: { Icon: ComponentType<{ className?: string }> }) {
       <Icon className="h-5 w-5" />
     </span>
   );
+}
+
+/** Sparkle bullet list used inside popups. */
+function StarList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2.5">
+      {items.map((b) => (
+        <li key={b} className="flex gap-3 text-text/85">
+          <span className="mt-0.5 text-accent">✦</span>
+          <span>{b}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Small label above a group of things in a popup. */
+function PopupLabel({ children }: { children: ReactNode }) {
+  return <p className="mt-6 mb-3 text-xs font-medium tracking-[0.2em] text-accent uppercase">{children}</p>;
+}
+
+/** The "More details" hint at the bottom of a clickable card. */
+function MoreHint() {
+  return <p className="mt-4 text-xs text-faint transition group-hover:text-accent">Click for details</p>;
 }
 
 /* ── About ─────────────────────────────────────────────── */
@@ -93,37 +118,61 @@ export function Experience() {
   return (
     <Section id="experience" eyebrow="Experience" title="Where I've built things">
       <ol className="relative space-y-5 border-l border-line pl-6 sm:pl-8">
-        {experience.map((e, i) => (
-          <li key={e.id} className="relative">
-            {/* glowing dot on the timeline */}
-            <span
-              className={`absolute top-7 -left-[31px] h-3 w-3 rounded-full sm:-left-[39px] ${
-                e.current
-                  ? "bg-accent shadow-[0_0_14px_4px_rgba(167,139,250,0.55)]"
-                  : "border border-accent/60 bg-bg"
-              }`}
-            />
-            <Reveal delay={i * 60}>
-              <article className="glass glow-card rounded-3xl p-5 sm:p-6">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-faint">
-                  <span className="tracking-wide">{e.dates}</span>
-                  {e.current && <Chip glow>Current</Chip>}
-                </div>
-                <h3 className="font-display mt-2 text-xl leading-snug">{e.role}</h3>
-                <p className="mt-1 text-sm text-muted">
-                  {[e.org, e.program, e.team].filter(Boolean).join(" · ")}
-                  <span className="text-faint"> · {e.location}</span>
-                </p>
-                <p className="mt-3 text-text/85">{e.summary}</p>
-                {e.highlight && (
-                  <div className="mt-4">
-                    <Chip glow>✦ {e.highlight}</Chip>
+        {experience.map((e, i) => {
+          const where = [e.org, e.program, e.team].filter(Boolean).join(" · ");
+          return (
+            <li key={e.id} className="relative">
+              {/* glowing dot on the timeline */}
+              <span
+                className={`absolute top-7 -left-[31px] h-3 w-3 rounded-full sm:-left-[39px] ${
+                  e.current
+                    ? "bg-accent shadow-[0_0_14px_4px_rgba(167,139,250,0.55)]"
+                    : "border border-accent/60 bg-bg"
+                }`}
+              />
+              <Reveal delay={i * 60}>
+                <DetailCard
+                  label={`${e.role}, ${e.org}`}
+                  className="rounded-3xl p-5 pr-14 sm:p-6 sm:pr-16"
+                  face={
+                    <>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-faint">
+                        <span className="tracking-wide">{e.dates}</span>
+                        {e.current && <Chip glow>Current</Chip>}
+                      </div>
+                      <h3 className="font-display mt-2 text-xl leading-snug">{e.role}</h3>
+                      <p className="mt-1 text-sm text-muted">
+                        {where}
+                        <span className="text-faint"> · {e.location}</span>
+                      </p>
+                      <p className="mt-3 text-text/85">{e.summary}</p>
+                      {e.highlight && (
+                        <div className="mt-4">
+                          <Chip glow>✦ {e.highlight}</Chip>
+                        </div>
+                      )}
+                    </>
+                  }
+                >
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pr-12 text-xs text-faint">
+                    <span className="tracking-wide">{e.dates}</span>
+                    {e.current && <Chip glow>Current</Chip>}
                   </div>
-                )}
-              </article>
-            </Reveal>
-          </li>
-        ))}
+                  <h3 className="font-display mt-2 pr-12 text-2xl leading-snug sm:text-3xl">{e.role}</h3>
+                  <p className="mt-2 text-muted">{where}</p>
+                  <p className="text-sm text-faint">{e.location}</p>
+                  {e.highlight && (
+                    <div className="mt-4">
+                      <Chip glow>✦ {e.highlight}</Chip>
+                    </div>
+                  )}
+                  <PopupLabel>What I did</PopupLabel>
+                  <StarList items={e.bullets} />
+                </DetailCard>
+              </Reveal>
+            </li>
+          );
+        })}
       </ol>
     </Section>
   );
@@ -136,45 +185,67 @@ export function Projects() {
       <div className="grid gap-4">
         {projects.map((p) => (
           <Reveal key={p.id}>
-            <article className="glass glow-card grid gap-6 rounded-3xl p-5 sm:grid-cols-[auto_1fr] sm:p-7">
-              <Image
-                src={`/projects/${p.id}.png`}
-                alt={`${p.name} logo`}
-                width={112}
-                height={112}
-                className="h-20 w-20 rounded-2xl shadow-[0_0_30px_rgba(167,139,250,0.25)] [image-rendering:pixelated] sm:h-28 sm:w-28"
-              />
-              <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="font-display text-2xl">{p.name}</h3>
+            <DetailCard
+              label={p.name}
+              className="grid gap-6 rounded-3xl p-5 pr-14 sm:grid-cols-[auto_1fr] sm:p-7 sm:pr-16"
+              face={
+                <>
+                  <Image
+                    src={`/projects/${p.id}.png`}
+                    alt={`${p.name} logo`}
+                    width={112}
+                    height={112}
+                    className="h-20 w-20 rounded-2xl shadow-[0_0_30px_rgba(167,139,250,0.25)] [image-rendering:pixelated] sm:h-28 sm:w-28"
+                  />
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="font-display text-2xl">{p.name}</h3>
+                      <Chip glow>● {p.status}</Chip>
+                    </div>
+                    <p className="mt-2 text-lg text-text/85">{p.oneLiner}</p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {p.tech.map((t) => (
+                        <Chip key={t}>{t}</Chip>
+                      ))}
+                    </div>
+                    <MoreHint />
+                  </div>
+                </>
+              }
+            >
+              <div className="flex items-center gap-4 pr-12">
+                <Image
+                  src={`/projects/${p.id}.png`}
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="h-16 w-16 rounded-2xl [image-rendering:pixelated]"
+                />
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl">{p.name}</h3>
                   <Chip glow>● {p.status}</Chip>
                 </div>
-                <p className="mt-2 text-lg text-text/85">{p.oneLiner}</p>
-                <ul className="mt-4 grid gap-1.5 text-sm text-muted sm:grid-cols-2">
-                  {p.highlights.map((h) => (
-                    <li key={h} className="flex gap-2">
-                      <span className="text-accent">✦</span>
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {p.tech.map((t) => (
-                    <Chip key={t}>{t}</Chip>
-                  ))}
-                </div>
-                {p.url && (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost mt-6 !py-2 text-sm"
-                  >
-                    Visit {p.name} <ExternalIcon className="h-4 w-4" />
-                  </a>
-                )}
               </div>
-            </article>
+              <p className="mt-5 text-lg text-text/90">{p.oneLiner}</p>
+              <div className="mt-3 space-y-3 text-text/80">
+                {p.description.map((d) => (
+                  <p key={d}>{d}</p>
+                ))}
+              </div>
+              <PopupLabel>Highlights</PopupLabel>
+              <StarList items={p.highlights} />
+              <PopupLabel>Built with</PopupLabel>
+              <div className="flex flex-wrap gap-2">
+                {p.tech.map((t) => (
+                  <Chip key={t}>{t}</Chip>
+                ))}
+              </div>
+              {p.url && (
+                <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7">
+                  Visit {p.name} <ExternalIcon className="h-4 w-4" />
+                </a>
+              )}
+            </DetailCard>
           </Reveal>
         ))}
       </div>
@@ -188,19 +259,31 @@ export function Awards() {
     <Section id="awards" eyebrow="Awards" title="Recognition">
       <div className="grid gap-4 sm:grid-cols-2">
         {awards.map((a, i) => (
-          <Reveal key={a.id} delay={i * 100}>
-            <article className="glass glow-card h-full rounded-3xl p-6">
-              <div className="flex items-start gap-4">
-                <IconTile Icon={TrophyIcon} />
-                <div>
-                  <h3 className="font-display text-lg leading-snug">{a.name}</h3>
-                  <p className="mt-1 text-sm text-muted">{a.event}</p>
-                  <p className="mt-3 text-xs tracking-wide text-faint">
-                    {a.team} · {a.season}
-                  </p>
+          <Reveal key={a.id} delay={i * 100} className="h-full">
+            <DetailCard
+              label={a.name}
+              className="rounded-3xl p-6 pr-14"
+              face={
+                <div className="flex items-start gap-4">
+                  <IconTile Icon={TrophyIcon} />
+                  <div>
+                    <h3 className="font-display text-lg leading-snug">{a.name}</h3>
+                    <p className="mt-1 text-sm text-muted">{a.event}</p>
+                    <p className="mt-3 text-xs tracking-wide text-faint">
+                      {a.team} · {a.season}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </article>
+              }
+            >
+              <IconTile Icon={TrophyIcon} />
+              <h3 className="font-display mt-4 pr-12 text-2xl leading-snug sm:text-3xl">{a.name}</h3>
+              <p className="mt-2 text-muted">{a.event}</p>
+              <p className="text-sm text-faint">
+                {a.team} · {a.season}
+              </p>
+              <p className="mt-5 text-text/85">{a.detail}</p>
+            </DetailCard>
           </Reveal>
         ))}
       </div>
@@ -214,20 +297,30 @@ export function Education() {
     <Section id="education" eyebrow="Education" title="Learning">
       <div className="grid gap-4 md:grid-cols-3">
         {education.map((e, i) => (
-          <Reveal key={e.id} delay={i * 80}>
-            <article className="glass glow-card h-full rounded-3xl p-6">
+          <Reveal key={e.id} delay={i * 80} className="h-full">
+            <DetailCard
+              label={e.school}
+              className="rounded-3xl p-6"
+              face={
+                <>
+                  <IconTile Icon={CapIcon} />
+                  <h3 className="font-display mt-4 text-lg leading-snug">{e.school}</h3>
+                  <p className="mt-1 text-sm text-text/85">{e.what}</p>
+                  <p className="mt-1 text-xs tracking-wide text-faint">
+                    {e.dates} · {e.location}
+                  </p>
+                </>
+              }
+            >
               <IconTile Icon={CapIcon} />
-              <h3 className="font-display mt-4 text-lg leading-snug">{e.school}</h3>
-              <p className="mt-1 text-sm text-text/85">{e.what}</p>
-              <p className="mt-1 text-xs tracking-wide text-faint">
+              <h3 className="font-display mt-4 pr-12 text-2xl leading-snug sm:text-3xl">{e.school}</h3>
+              <p className="mt-2 text-text/85">{e.what}</p>
+              <p className="text-sm text-faint">
                 {e.dates} · {e.location}
               </p>
-              <ul className="mt-3 space-y-1 text-sm text-muted">
-                {e.details.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-            </article>
+              <PopupLabel>Details</PopupLabel>
+              <StarList items={e.details} />
+            </DetailCard>
           </Reveal>
         ))}
       </div>

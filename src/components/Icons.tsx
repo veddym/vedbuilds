@@ -63,6 +63,8 @@ export const CopyIcon = (p: P) => (
   <Stroke {...p} d={["M9 9h11v11H9z", "M5 15H4V4h11v1"]} />
 );
 export const CheckIcon = (p: P) => <Stroke {...p} d={["M20 6 9 17l-5-5"]} />;
+export const PlusIcon = (p: P) => <Stroke {...p} d={["M12 5v14", "M5 12h14"]} />;
+export const CloseIcon = (p: P) => <Stroke {...p} d={["M18 6 6 18", "M6 6l12 12"]} />;
 
 export const SparkIcon =({ className = "h-4 w-4" }: P) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
